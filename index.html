@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Resultados ONPE</title>
+</head>
+<body>
+
+<h1>Resultados Segunda Vuelta</h1>
+
+<div id="resultados">Cargando...</div>
+
+<script>
+async function cargar() {
+
+    const respuesta = await fetch(
+        "https://resultadosegundavuelta.onpe.gob.pe/presentacion-backend/resumen-general/participantes?idEleccion=10&tipoFiltro=eleccion"
+    );
+
+    const json = await respuesta.json();
+
+    let html = "";
+
+    json.data.forEach(candidato => {
+
+        html += `
+            <h2>${candidato.nombreCandidato}</h2>
+            <p>Votos: ${candidato.totalVotosValidos.toLocaleString()}</p>
+            <p>Porcentaje: ${candidato.porcentajeVotosValidos}%</p>
+            <hr>
+        `;
+    });
+
+    document.getElementById("resultados").innerHTML = html;
+}
+
+cargar();
+setInterval(cargar, 30000);
+</script>
+
+</body>
+</html>
